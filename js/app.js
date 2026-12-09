@@ -116,7 +116,7 @@
 
     scenList.innerHTML = window.SCENARIOS.map(s => `
       <button class="scenario-card ${s.id === setupState.scenarioId ? 'selected' : ''}" data-scen="${s.id}">
-        <div class="scenario-title"><ruby>${s.title}<rt>${s.kana}</rt></ruby></div>
+        <div class="scenario-title">${window.jpTerm(s.title, s.kana)}</div>
         <div class="scenario-desc">${s.desc}</div>
       </button>
     `).join('');
@@ -126,7 +126,7 @@
       return `
         <button class="ruler-btn ${rid === setupState.rulerId ? 'selected' : ''}" data-ruler="${rid}">
           <span class="faction-dot" style="background:${f.banner};"></span>
-          <ruby>${f.name}<rt>${f.kana}</rt></ruby>
+          ${window.jpTerm(f.name, f.kana)}
         </button>
       `;
     }).join('');
@@ -139,7 +139,7 @@
     preview.innerHTML = `
       ${window.GameArt.renderPortraitSVG(rg, 84)}
       <div class="ruler-preview-info">
-        <h3><ruby>${rf.name}<rt>${rf.kana}</rt></ruby>（${rg.trait}）</h3>
+        <h3>${window.jpTerm(rf.name, rf.kana)}（${rg.trait}）</h3>
         <div class="ruler-preview-stats">
           <span>城池：${ownedCities.length} 座</span>
           <span>初期兵力：${totalTroops.toLocaleString()}</span>
@@ -182,11 +182,11 @@
     const totalGold = pCities.reduce((s, c) => s + c.gold, 0);
 
     document.getElementById('player-badge').innerHTML =
-      `<span class="faction-dot" style="background:${fac.banner};"></span> <ruby>${fac.name}<rt>${fac.kana}</rt></ruby>軍`;
+      `<span class="faction-dot" style="background:${fac.banner};"></span> ${window.jpTerm(fac.name, fac.kana)}軍`;
     document.getElementById('player-badge').style.borderLeftColor = fac.banner;
 
     document.getElementById('date-badge').innerHTML =
-      `${state.year}年 ${state.month}月（<ruby>${season.name}<rt>${season.kana}</rt></ruby>）`;
+      `${state.year}年 ${state.month}月（${window.jpTerm(season.name, season.kana)}）`;
 
     document.getElementById('faction-summary').innerHTML =
       `城池 ${pCities.length}/14 ｜ 總兵力 ${totalTroops.toLocaleString()} ｜ 總資金 ${totalGold.toLocaleString()}`;
@@ -233,23 +233,23 @@
     document.getElementById('city-header').innerHTML = `
       <div>
         <div class="city-title-main">
-          <ruby>${c.name}<rt>${c.kana}</rt></ruby>
+          ${window.jpTerm(c.name, c.kana)}
           <span style="font-size:0.85rem;font-weight:normal;color:#6b4e2e;">（${c.region}）</span>
         </div>
         <div style="font-size:0.8rem;color:#5c4228;">人口：${c.pop.toLocaleString()} 人｜在野線索：${c.freeGenerals.length > 0 ? '尚有賢才' : '無'}</div>
       </div>
       <div class="city-faction-tag" style="background:${fac.color};">
-        <ruby>${fac.name}<rt>${fac.kana}</rt></ruby>
+        ${window.jpTerm(fac.name, fac.kana)}
       </div>
     `;
 
     document.getElementById('city-stats').innerHTML = `
-      <div class="stat-cell"><div class="stat-label"><ruby>軍資金<rt>ぐんしきん</rt></ruby></div><div class="stat-val">💰 ${c.gold}</div></div>
-      <div class="stat-cell"><div class="stat-label"><ruby>兵糧<rt>ひょうろう</rt></ruby></div><div class="stat-val">🌾 ${c.food}</div></div>
-      <div class="stat-cell"><div class="stat-label"><ruby>兵力<rt>へいりょく</rt></ruby></div><div class="stat-val">⚔️ ${c.troops}</div></div>
-      <div class="stat-cell"><div class="stat-label"><ruby>農業<rt>のうぎょう</rt></ruby> / <ruby>商業<rt>しょうぎょう</rt></ruby></div><div class="stat-val">${c.agri} / ${c.comm}</div></div>
-      <div class="stat-cell"><div class="stat-label"><ruby>治水<rt>ちすい</rt></ruby> / <ruby>城防<rt>じょうぼう</rt></ruby></div><div class="stat-val">${c.water} / ${c.def}</div></div>
-      <div class="stat-cell"><div class="stat-label"><ruby>民忠<rt>みんちゅう</rt></ruby> / <ruby>士氣<rt>しき</rt></ruby></div><div class="stat-val">${c.order} / ${c.morale}</div></div>
+      <div class="stat-cell"><div class="stat-label">${window.jpTerm('軍資金', 'ぐんしきん')}</div><div class="stat-val">💰 ${c.gold}</div></div>
+      <div class="stat-cell"><div class="stat-label">${window.jpTerm('兵糧', 'ひょうろう')}</div><div class="stat-val">🌾 ${c.food}</div></div>
+      <div class="stat-cell"><div class="stat-label">${window.jpTerm('兵力', 'へいりょく')}</div><div class="stat-val">⚔️ ${c.troops}</div></div>
+      <div class="stat-cell"><div class="stat-label">${window.jpTerm('農業', 'のうぎょう')} / ${window.jpTerm('商業', 'しょうぎょう')}</div><div class="stat-val">${c.agri} / ${c.comm}</div></div>
+      <div class="stat-cell"><div class="stat-label">${window.jpTerm('治水', 'ちすい')} / ${window.jpTerm('城防', 'じょうぼう')}</div><div class="stat-val">${c.water} / ${c.def}</div></div>
+      <div class="stat-cell"><div class="stat-label">${window.jpTerm('民忠', 'みんちゅう')} / ${window.jpTerm('士氣', 'しき')}</div><div class="stat-val">${c.order} / ${c.morale}</div></div>
     `;
 
     const cmdPanel = document.getElementById('command-panel');
@@ -264,53 +264,57 @@
       const canAct = selGen && !selGen.acted;
       const hasAdjFriendly = c.neighbors.some(nid => state.cities[nid].faction === state.playerFaction);
       const hasAdjEnemy = c.neighbors.some(nid => state.cities[nid].faction !== state.playerFaction);
+      const dis = (cond) => cond ? 'is-disabled' : '';
 
       cmdPanel.innerHTML = `
         <div class="cmd-title">
-          <span><ruby>政令<rt>せいれい</rt></ruby>・行動指令</span>
+          <span>${window.jpTerm('政令', 'せいれい')}・行動指令</span>
           <span style="font-size:0.8rem;color:#e6c885;">
             ${selGen ? `執行者：${selGen.name}${selGen.acted ? '（已行動）' : ''}` : '無武將'}
           </span>
         </div>
         <div class="cmd-grid">
-          <button class="btn-cmd" data-cmd="agri" ${!canAct || c.gold < 50 ? 'disabled' : ''} title="花費50金提升農業">
-            🌾 <ruby>開墾<rt>かいこん</rt></ruby>
+          <button class="btn-cmd ${dis(!canAct || c.gold < 50)}" data-cmd="agri" title="花費50金提升農業">
+            🌾 ${window.jpTerm('開墾', 'かいこん')}
           </button>
-          <button class="btn-cmd" data-cmd="comm" ${!canAct || c.gold < 50 ? 'disabled' : ''} title="花費50金提升商業">
-            🪙 <ruby>商業<rt>しょうぎょう</rt></ruby>
+          <button class="btn-cmd ${dis(!canAct || c.gold < 50)}" data-cmd="comm" title="花費50金提升商業">
+            🪙 ${window.jpTerm('商業', 'しょうぎょう')}
           </button>
-          <button class="btn-cmd" data-cmd="water" ${!canAct || c.gold < 50 ? 'disabled' : ''} title="花費50金提升治水">
-            💧 <ruby>治水<rt>ちすい</rt></ruby>
+          <button class="btn-cmd ${dis(!canAct || c.gold < 50)}" data-cmd="water" title="花費50金提升治水">
+            💧 ${window.jpTerm('治水', 'ちすい')}
           </button>
-          <button class="btn-cmd" data-cmd="def" ${!canAct || c.gold < 80 ? 'disabled' : ''} title="花費80金修築城防">
-            🧱 <ruby>修築<rt>しゅうちく</rt></ruby>
+          <button class="btn-cmd ${dis(!canAct || c.gold < 80)}" data-cmd="def" title="花費80金修築城防">
+            🧱 ${window.jpTerm('修築', 'しゅうちく')}
           </button>
-          <button class="btn-cmd" data-cmd="patrol" ${!canAct || c.gold < 40 ? 'disabled' : ''} title="花費40金安撫民心">
-            🏮 <ruby>巡察<rt>じゅんさつ</rt></ruby>
+          <button class="btn-cmd ${dis(!canAct || c.gold < 40)}" data-cmd="patrol" title="花費40金安撫民心">
+            🏮 ${window.jpTerm('巡察', 'じゅんさつ')}
           </button>
-          <button class="btn-cmd" data-cmd="recruit" ${!canAct || c.gold < 100 ? 'disabled' : ''} title="花費100金徵召新兵">
-            🪖 <ruby>徵兵<rt>ちょうへい</rt></ruby>
+          <button class="btn-cmd ${dis(!canAct || c.gold < 100)}" data-cmd="recruit" title="花費100金徵召新兵">
+            🪖 ${window.jpTerm('徵兵', 'ちょうへい')}
           </button>
-          <button class="btn-cmd" data-cmd="train" ${!canAct || c.troops <= 0 ? 'disabled' : ''} title="訓練部隊提升士氣">
-            🏹 <ruby>訓練<rt>くんれん</rt></ruby>
+          <button class="btn-cmd ${dis(!canAct || c.troops <= 0)}" data-cmd="train" title="訓練部隊提升士氣">
+            🏹 ${window.jpTerm('訓練', 'くんれん')}
           </button>
-          <button class="btn-cmd" data-cmd="search" ${!canAct ? 'disabled' : ''} title="探索人才或財寶">
-            🔍 <ruby>探索<rt>たんさく</rt></ruby>
+          <button class="btn-cmd ${dis(!canAct)}" data-cmd="search" title="探索人才或財寶">
+            🔍 ${window.jpTerm('探索', 'たんさく')}
           </button>
-          <button class="btn-cmd market" data-cmd="market" ${c.tradedThisMonth ? 'disabled' : ''} title="本月可於市場買賣兵糧">
-            ⚖️ <ruby>売買<rt>ばいばい</rt></ruby>
+          <button class="btn-cmd market ${dis(c.tradedThisMonth)}" data-cmd="market" title="本月可於市場買賣兵糧">
+            ⚖️ ${window.jpTerm('売買', 'ばいばい')}
           </button>
-          <button class="btn-cmd" data-cmd="transport" ${!canAct || !hasAdjFriendly ? 'disabled' : ''} title="輸送物資或武將至鄰接我方城池">
-            🚚 <ruby>輸送<rt>ゆそう</rt></ruby>
+          <button class="btn-cmd ${dis(!canAct || !hasAdjFriendly)}" data-cmd="transport" title="輸送物資或武將至鄰接我方城池">
+            🚚 ${window.jpTerm('輸送', 'ゆそう')}
           </button>
-          <button class="btn-cmd war" data-cmd="expedition" style="grid-column: span 2;" ${!canAct || !hasAdjEnemy || c.troops < 300 ? 'disabled' : ''}>
-            ⚔️ <ruby>出征<rt>しゅつせい</rt></ruby>・攻打鄰城
+          <button class="btn-cmd war ${dis(!canAct || !hasAdjEnemy || c.troops < 300)}" data-cmd="expedition" style="grid-column: span 2;">
+            ⚔️ ${window.jpTerm('出征', 'しゅつせい')}・攻打鄰城
           </button>
         </div>
       `;
 
       cmdPanel.querySelectorAll('.btn-cmd').forEach(btn => {
-        btn.onclick = () => handleCityCommand(btn.dataset.cmd);
+        btn.onclick = () => {
+          if (btn.classList.contains('is-disabled') || btn.disabled) return;
+          handleCityCommand(btn.dataset.cmd);
+        };
       });
     }
 
@@ -329,7 +333,7 @@
             ${window.GameArt.renderPortraitSVG(g, 52)}
             <div class="gen-info">
               <div class="gen-name-row">
-                <span><ruby>${g.name}<rt>${g.kana}</rt></ruby> <small style="color:#c9a66b;">[${unitLabel}・${g.trait}]</small></span>
+                <span>${window.jpTerm(g.name, g.kana)} <small style="color:#c9a66b;">[${unitLabel}・${g.trait}]</small></span>
                 <span class="gen-badge ${g.acted ? 'done' : ''}">${g.acted ? '已行動' : '待機中'}</span>
               </div>
               <div class="gen-stats-row">
@@ -465,7 +469,7 @@
 
     card.innerHTML = `
       <div class="modal-header">
-        <h2>⚖️ ${city.name} <ruby>市場売買<rt>いちばばいばい</rt></ruby></h2>
+        <h2>⚖️ ${window.jpTerm(city.name, city.kana)} ${window.jpTerm('市場売買', 'いちばばいばい')}</h2>
         <button class="btn-close-x" id="close-modal">✕</button>
       </div>
       <div class="word-flashcard" style="padding:16px;">
@@ -507,7 +511,7 @@
 
     card.innerHTML = `
       <div class="modal-header">
-        <h2>🚚 <ruby>輸送<rt>ゆそう</rt></ruby>（自 ${fromCity.name} 出發・護送武將：${gen.name}）</h2>
+        <h2>🚚 ${window.jpTerm('輸送', 'ゆそう')}（自 ${window.jpTerm(fromCity.name, fromCity.kana)} 出發・護送武將：${window.jpTerm(gen.name, gen.kana)}）</h2>
         <button class="btn-close-x" id="close-modal">✕</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;">
@@ -584,7 +588,7 @@
 
     card.innerHTML = `
       <div class="modal-header">
-        <h2>⚔️ <ruby>出征準備<rt>しゅつせいじゅんび</rt></ruby>（自 ${fromCity.name} 出發）</h2>
+        <h2>⚔️ ${window.jpTerm('出征準備', 'しゅつせいじゅんび')}（自 ${window.jpTerm(fromCity.name, fromCity.kana)} 出發）</h2>
         <button class="btn-close-x" id="close-modal">✕</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;">
@@ -770,7 +774,7 @@
           <div style="display:flex;gap:10px;align-items:center;">
             ${window.GameArt.renderPortraitSVG(g, 50)}
             <div>
-              <strong><ruby>${g.name}<rt>${g.kana}</rt></ruby></strong>
+              <strong>${window.jpTerm(g.name, g.kana)}</strong>
               <div style="font-size:0.8rem;color:#d6c29d;">統${g.cmd} 武${g.war} 智${g.int} 政${g.pol}</div>
             </div>
           </div>
@@ -1032,23 +1036,27 @@
     backdrop.classList.remove('hidden');
     card.classList.remove('wide');
 
+    const exPlain = window.stripRubyHtml(w.exJp);
     card.innerHTML = `
       <div class="modal-header">
-        <h2>📖 <ruby>今月<rt>こんげつ</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>（${state.year}年${state.month}月 N5 單字卡）</h2>
+        <h2>📖 <ruby>今月<rt>こんげつ</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby> ${window.spkIcon('こんげつのことば')}（${state.year}年${state.month}月 N5 單字卡）</h2>
         <button class="btn-close-x" id="close-modal">✕</button>
       </div>
       <div class="word-flashcard">
         <div class="word-top">
           <div>
             <div style="font-size:0.84rem;color:#7a562e;">【${w.pos}・${w.cat}】</div>
-            <div class="word-kanji">${w.word}</div>
+            <div class="word-kanji">${w.word} ${window.spkIcon(w.kana)}</div>
             <div class="word-reading">${w.kana}（${w.romaji}）</div>
           </div>
-          <button class="btn-speak" id="btn-speak-word">🔊 朗讀發音</button>
+          <button class="btn-speak" id="btn-speak-word">🔊 朗讀單字</button>
         </div>
         <div class="word-meaning">中文釋義：${w.meaning}</div>
         <div class="word-example">
-          <div style="font-size:1.05rem;font-weight:bold;">${w.exJp}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="font-size:1.05rem;font-weight:bold;">${w.exJp}</div>
+            <button class="btn-speak" id="btn-speak-ex" style="padding:4px 10px;font-size:0.8rem;">🔊 朗讀例句</button>
+          </div>
           <div style="font-size:0.9rem;color:#5a432a;margin-top:4px;">${w.exZh}</div>
         </div>
         <div class="word-note">💡 小筆記：${w.note}</div>
@@ -1059,7 +1067,7 @@
         </span>
         <div style="display:flex;gap:8px;">
           <button id="btn-word-to-academy" class="btn-secondary">🎓 前往私塾測驗</button>
-          <button id="btn-word-ok" class="btn-primary">記住了（覚えた）</button>
+          <button id="btn-word-ok" class="btn-primary">記住了（覚えた ${window.spkIcon('おぼえた')}）</button>
         </div>
       </div>
     `;
@@ -1071,6 +1079,9 @@
     };
     document.getElementById('btn-speak-word').onclick = () => {
       window.GameAudio.speakJapanese(w.kana);
+    };
+    document.getElementById('btn-speak-ex').onclick = () => {
+      window.GameAudio.speakJapanese(exPlain);
     };
     document.getElementById('btn-word-to-academy').onclick = () => {
       window.GameAudio.playSfx('click');
@@ -1096,7 +1107,8 @@
         options: shuffled,
         answerIdx: shuffled.indexOf(correctText),
         explain: gq.explain,
-        vocabId: null
+        vocabId: null,
+        speakOptions: false
       };
     } else if (roll < 0.68) {
       // Kana reading question
@@ -1114,7 +1126,8 @@
         answerIdx: options.indexOf(target.kana),
         explain: `${target.word} 讀作「${target.kana}」（${target.romaji}）。${target.note}`,
         vocabId: target.id,
-        speak: target.kana
+        speak: target.kana,
+        speakOptions: true
       };
     } else {
       // Meaning question
@@ -1127,12 +1140,13 @@
       const options = [target.meaning, ...distractors].sort(() => Math.random() - 0.5);
       return {
         type: '單字釋義',
-        prompt: `請問日語「<ruby>${target.word}<rt>${target.kana}</rt></ruby>（${target.kana}）」的意思是？`,
+        prompt: `請問日語「${window.jpTerm(target.word, target.kana)}（${target.kana}）」的意思是？`,
         options,
         answerIdx: options.indexOf(target.meaning),
         explain: `${target.word}（${target.kana}）＝ ${target.meaning}。例句：${target.exZh}`,
         vocabId: target.id,
-        speak: target.kana
+        speak: target.kana,
+        speakOptions: false
       };
     }
   }
@@ -1153,7 +1167,7 @@
 
     card.innerHTML = `
       <div class="modal-header">
-        <h2>🎓 <ruby>私塾<rt>しじゅく</rt></ruby>・N5 兵法修練 ${isGraded ? '（有賞測驗）' : '（自由復習模式）'}</h2>
+        <h2>🎓 ${window.jpTerm('私塾', 'しじゅく')}・N5 兵法修練 ${isGraded ? '（有賞測驗）' : '（自由復習模式）'}</h2>
         <button class="btn-close-x" id="close-modal">✕</button>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:0.9rem;color:#e6c885;flex-wrap:wrap;gap:8px;">
@@ -1167,7 +1181,7 @@
         </div>
         <div class="quiz-question">${q.prompt}</div>
         <div class="quiz-options">
-          ${q.options.map((opt, idx) => `<button class="quiz-opt-btn" data-idx="${idx}">${idx + 1}. ${opt}</button>`).join('')}
+          ${q.options.map((opt, idx) => `<button class="quiz-opt-btn" data-idx="${idx}" style="display:flex;justify-content:space-between;align-items:center;"><span>${idx + 1}. ${opt}</span>${q.speakOptions ? window.spkIcon(opt) : ''}</button>`).join('')}
         </div>
         <div id="quiz-result-area"></div>
       </div>
@@ -1255,7 +1269,7 @@
 
       card.innerHTML = `
         <div class="modal-header">
-          <h2>📚 <ruby>単語帳<rt>たんごちょう</rt></ruby>（JLPT N5 精選 ${window.N5_VOCAB.length} 詞）</h2>
+          <h2>📚 ${window.jpTerm('単語帳', 'たんごちょう')}（JLPT N5 精選 ${window.N5_VOCAB.length} 詞）</h2>
           <button class="btn-close-x" id="close-modal">✕</button>
         </div>
         <div class="vocab-filters">
@@ -1264,6 +1278,7 @@
         <div class="vocab-grid">
           ${filtered.map(v => {
             const stat = learnedMap[v.id];
+            const exPlain = window.stripRubyHtml(v.exJp);
             return `
               <div class="vocab-item">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1271,7 +1286,10 @@
                   <button class="btn-speak btn-v-speak" data-kana="${v.kana}" style="padding:3px 8px;font-size:0.78rem;">🔊 ${v.kana}</button>
                 </div>
                 <div style="color:#1f4f38;font-weight:bold;margin:4px 0;">${v.meaning} <small style="color:#7a562e;">(${v.pos})</small></div>
-                <div style="font-size:0.82rem;color:#4f3a26;">${v.exJp}</div>
+                <div style="font-size:0.82rem;color:#4f3a26;display:flex;justify-content:space-between;align-items:flex-start;gap:4px;">
+                  <span>${v.exJp}</span>
+                  ${window.spkIcon(exPlain, '朗讀例句')}
+                </div>
                 <div style="font-size:0.78rem;color:#6e5236;">${v.exZh}</div>
                 ${!fromTitle ? `<div style="font-size:0.74rem;margin-top:4px;color:#824b1c;">${stat ? `已遇見 ｜ 答對 ${stat.correct} 次` : '尚未於月卡登場'}</div>` : ''}
               </div>

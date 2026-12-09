@@ -505,9 +505,9 @@ window.BattleEngine = (function () {
 
     card.innerHTML = `
       <div class="modal-header">
-        <h2>⚔️ <ruby>野戰<rt>やせん</rt></ruby>・<ruby>攻城戦<rt>こうじょうせん</rt></ruby>：${bState.fromCity.name} ➔ ${bState.toCity.name}</h2>
+        <h2>⚔️ ${window.jpTerm('野戰', 'やせん')}・${window.jpTerm('攻城戦', 'こうじょうせん')}：${window.jpTerm(bState.fromCity.name, bState.fromCity.kana)} ➔ ${window.jpTerm(bState.toCity.name, bState.toCity.kana)}</h2>
         <div style="display:flex;gap:8px;align-items:center;">
-          <span class="date-pill">第 ${bState.turn} / ${MAX_TURNS} <ruby>回合<rt>ターン</rt></ruby></span>
+          <span class="date-pill">第 ${bState.turn} / ${MAX_TURNS} ${window.jpTerm('回合', 'ターン')}</span>
           ${!bState.finished ? `<button id="btn-battle-auto" class="btn-tool ${bState.autoMode ? 'active' : ''}">🤖 ${bState.autoMode ? '自動中' : '委任自動'}</button>` : ''}
         </div>
       </div>
@@ -519,11 +519,11 @@ window.BattleEngine = (function () {
             ${unitsSvg}
           </svg>
           <div style="display:flex;gap:12px;font-size:0.8rem;color:#d6c29d;margin-top:6px;flex-wrap:wrap;">
-            <span>🟩平地</span>
-            <span>🌲森林(防+20%/火計倍增)</span>
-            <span>⛰️山地(防+28%)</span>
-            <span>〰️河川(防-10%)</span>
-            <span>🏯本陣耐久：${bState.gateHp}/${bState.maxGateHp}</span>
+            <span>🟩${window.jpTerm('平地', 'へいち')}</span>
+            <span>🌲${window.jpTerm('森林', 'しんりん')}(防+20%/火計倍增)</span>
+            <span>⛰️${window.jpTerm('山地', 'さんち')}(防+28%)</span>
+            <span>〰️${window.jpTerm('河川', 'かせん')}(防-10%)</span>
+            <span>🏯${window.jpTerm('本陣', 'ほんじん')}耐久：${bState.gateHp}/${bState.maxGateHp}</span>
           </div>
         </div>
 
@@ -534,13 +534,13 @@ window.BattleEngine = (function () {
                 ${sel.genId !== 'militia' ? window.GameArt.renderPortraitSVG(sel.genId, 56) : ''}
                 <div>
                   <div style="font-weight:bold;color:#f2cf78;font-size:1.05rem;">
-                    <ruby>${sel.name}<rt>${sel.kana}</rt></ruby>（${sel.side === 'atk' ? '攻方' : '守方'}）
+                    ${window.jpTerm(sel.name, sel.kana)}（${sel.side === 'atk' ? '攻方' : '守方'}）
                   </div>
                   <div style="font-size:0.82rem;color:#e0cda8;">
-                    <ruby>${UNIT_CFG[sel.unitType].label}<rt>${UNIT_CFG[sel.unitType].kana}</rt></ruby> | 兵力 ${sel.troops} | 士氣 ${sel.morale} | 策力 ${sel.sp}
+                    ${window.jpTerm(UNIT_CFG[sel.unitType].label, UNIT_CFG[sel.unitType].kana)} | 兵力 ${sel.troops} | 士氣 ${sel.morale} | 策力 ${sel.sp}
                   </div>
                   <div style="font-size:0.78rem;color:#c7b089;">
-                    統 ${sel.cmd}・武 ${sel.war}・智 ${sel.int}・地形: ${TERRAIN_INFO[bState.grid[sel.y][sel.x]].name}
+                    統 ${sel.cmd}・武 ${sel.war}・智 ${sel.int}・地形: ${window.jpTerm(TERRAIN_INFO[bState.grid[sel.y][sel.x]].name, TERRAIN_INFO[bState.grid[sel.y][sel.x]].kana)}
                   </div>
                 </div>
               </div>
@@ -553,23 +553,23 @@ window.BattleEngine = (function () {
               <button id="btn-battle-finish" class="btn-primary" style="width:100%;">確認戰果</button>
             ` : isPlayerTurn ? `
               <div class="battle-actions">
-                <button id="act-move" class="btn-cmd" ${!sel || sel.moved || sel.acted ? 'disabled' : ''}>
-                  <ruby>移動<rt>いどう</rt></ruby>
+                <button id="act-move" class="btn-cmd ${!sel || sel.moved || sel.acted ? 'is-disabled' : ''}">
+                  ${window.jpTerm('移動', 'いどう')}
                 </button>
-                <button id="act-attack" class="btn-cmd war" ${!sel || sel.acted ? 'disabled' : ''}>
-                  <ruby>攻撃<rt>こうげき</rt></ruby>
+                <button id="act-attack" class="btn-cmd war ${!sel || sel.acted ? 'is-disabled' : ''}">
+                  ${window.jpTerm('攻撃', 'こうげき')}
                 </button>
-                <button id="act-fire" class="btn-cmd" ${!sel || sel.acted || sel.sp < 40 ? 'disabled' : ''}>
-                  🔥 <ruby>火計<rt>かけい</rt></ruby> (40)
+                <button id="act-fire" class="btn-cmd ${!sel || sel.acted || sel.sp < 40 ? 'is-disabled' : ''}">
+                  🔥 ${window.jpTerm('火計', 'かけい')} (40)
                 </button>
-                <button id="act-encourage" class="btn-cmd market" ${!sel || sel.acted || sel.sp < 30 ? 'disabled' : ''}>
-                  🚩 <ruby>鼓舞<rt>こぶ</rt></ruby> (30)
+                <button id="act-encourage" class="btn-cmd market ${!sel || sel.acted || sel.sp < 30 ? 'is-disabled' : ''}">
+                  🚩 ${window.jpTerm('鼓舞', 'こぶ')} (30)
                 </button>
-                <button id="act-wait" class="btn-cmd" ${!sel || sel.acted ? 'disabled' : ''}>
-                  <ruby>待機<rt>たいき</rt></ruby>
+                <button id="act-wait" class="btn-cmd ${!sel || sel.acted ? 'is-disabled' : ''}">
+                  ${window.jpTerm('待機', 'たいき')}
                 </button>
-                <button id="act-retreat" class="btn-cmd" ${bState.playerSide !== 'atk' ? 'disabled' : ''}>
-                  <ruby>撤退<rt>てったい</rt></ruby>
+                <button id="act-retreat" class="btn-cmd ${bState.playerSide !== 'atk' ? 'is-disabled' : ''}">
+                  ${window.jpTerm('撤退', 'てったい')}
                 </button>
               </div>
             ` : `<div style="color:#f2cf78;font-size:0.9rem;">⏳ 敵軍行動中…</div>`}
@@ -612,7 +612,10 @@ window.BattleEngine = (function () {
 
     const bind = (id, fn) => {
       const el = document.getElementById(id);
-      if (el) el.onclick = fn;
+      if (el) el.onclick = () => {
+        if (el.classList.contains('is-disabled') || el.disabled) return;
+        fn();
+      };
     };
 
     bind('act-move', () => {

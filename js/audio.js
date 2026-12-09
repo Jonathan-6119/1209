@@ -204,19 +204,85 @@ window.GameAudio = (function () {
     ensureCtx();
   }
 
+  let cachedJaVoice = null;
+
+  function findJapaneseVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices.find(v => v.lang && v.lang.toLowerCase() === 'ja-jp')
+      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'))
+      || null;
+  }
+
+  if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+    window.speechSynthesis.addEventListener('voiceschanged', () => {
+      cachedJaVoice = findJapaneseVoice();
+    });
+  }
+
   function speakJapanese(text) {
-    if (!('speechSynthesis' in window)) return false;
+    if (!text) return false;
+    if (!('speechSynthesis' in window)) {
+      playSfx('click');
+      return false;
+    }
     try {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'ja-JP';
-      utter.rate = 0.9;
+      if (!cachedJaVoice) cachedJaVoice = findJapaneseVoice();
+      if (cachedJaVoice) utter.voice = cachedJaVoice;
+      utter.rate = 0.88;
       window.speechSynthesis.speak(utter);
       return true;
     } catch (e) {
       return false;
     }
   }
+
+  function triggerSpeakEl(el) {
+    const text = el.getAttribute('data-speak');
+    if (!text) return;
+    el.classList.add('speaking');
+    setTimeout(() => el.classList.remove('speaking'), 700);
+    const fn = (window.GameAudio && window.GameAudio.speakJapanese) || speakJapanese;
+    fn(text);
+  }
+
+  // Capture-phase delegation so speaker icons inside buttons don't trigger parent button actions
+  document.addEventListener('click', (e) => {
+    const spk = e.target && e.target.closest ? e.target.closest('.spk-btn') : null;
+    if (!spk) return;
+    e.preventDefault();
+    e.stopPropagation();
+    triggerSpeakEl(spk);
+  }, true);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const spk = e.target && e.target.closest ? e.target.closest('.spk-btn') : null;
+    if (!spk) return;
+    e.preventDefault();
+    e.stopPropagation();
+    triggerSpeakEl(spk);
+  }, true);
+
+  window.jpTerm = function (kanji, kana, speakOverride) {
+    const speakText = (speakOverride || kana).replace(/"/g, '&quot;');
+    return `<span class="jp-term"><ruby>${kanji}<rt>${kana}</rt></ruby><span role="button" tabindex="0" class="spk-btn" data-speak="${speakText}" title="朗讀日語：${speakText}" aria-label="朗讀日語 ${speakText}">🔊</span></span>`;
+  };
+
+  window.spkIcon = function (speakText, titlePrefix = '朗讀日語') {
+    const safe = String(speakText || '').replace(/"/g, '&quot;');
+    return `<span role="button" tabindex="0" class="spk-btn" data-speak="${safe}" title="${titlePrefix}：${safe}" aria-label="${titlePrefix} ${safe}">🔊</span>`;
+  };
+
+  window.stripRubyHtml = function (html) {
+    return String(html || '')
+      .replace(/<rt>.*?<\/rt>/gi, '')
+      .replace(/<[^>]+>/g, '')
+      .trim();
+  };
 
   return {
     unlock,

@@ -14,6 +14,7 @@
         <div class="title-crest">三國志 N5</div>
         <h1 class="game-title">
           <ruby>三國志<rt>さんごくし</rt></ruby>・<ruby>和風<rt>わふう</rt></ruby><ruby>風雲録<rt>ふううんろく</rt></ruby>
+          <span role="button" tabindex="0" class="spk-btn" data-speak="さんごくし わふうふううんろく" title="朗讀日語：さんごくし わふうふううんろく">🔊</span>
         </h1>
         <p class="subtitle">
           經典回合制天下統一策略 × 日語 JLPT N5 實戰修練
@@ -21,11 +22,11 @@
 
         <div class="setup-grid">
           <div class="panel-box">
-            <h2 class="panel-heading">一、<ruby>劇本選擇<rt>シナリオせんたく</rt></ruby></h2>
+            <h2 class="panel-heading">一、<ruby>劇本選擇<rt>シナリオせんたく</rt></ruby> <span role="button" tabindex="0" class="spk-btn" data-speak="シナリオせんたく" title="朗讀日語：シナリオせんたく">🔊</span></h2>
             <div id="scenario-list" class="scenario-list"></div>
           </div>
           <div class="panel-box">
-            <h2 class="panel-heading">二、<ruby>君主選擇<rt>くんしゅせんたく</rt></ruby></h2>
+            <h2 class="panel-heading">二、<ruby>君主選擇<rt>くんしゅせんたく</rt></ruby> <span role="button" tabindex="0" class="spk-btn" data-speak="くんしゅせんたく" title="朗讀日語：くんしゅせんたく">🔊</span></h2>
             <div id="ruler-list" class="ruler-list"></div>
             <div id="ruler-preview" class="ruler-preview"></div>
           </div>
@@ -33,10 +34,10 @@
 
         <div class="title-actions">
           <button id="btn-start-game" class="btn-primary btn-lg">
-            <ruby>出陣<rt>しゅつじん</rt></ruby>・開始統一大業
+            <ruby>出陣<rt>しゅつじん</rt></ruby><span role="button" tabindex="0" class="spk-btn" data-speak="しゅつじん" title="朗讀日語：しゅつじん">🔊</span>・開始統一大業
           </button>
           <button id="btn-title-vocab" class="btn-secondary">
-            <ruby>単語帳<rt>たんごちょう</rt></ruby>預覽
+            <ruby>単語帳<rt>たんごちょう</rt></ruby><span role="button" tabindex="0" class="spk-btn" data-speak="たんごちょう" title="朗讀日語：たんごちょう">🔊</span>預覽
           </button>
         </div>
 
@@ -60,22 +61,22 @@
         </div>
         <div class="top-right">
           <button id="btn-open-word" class="btn-tool" title="查看本月單字">
-            📖 <ruby>今月<rt>こんげつ</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>
+            📖 <ruby>今月<rt>こんげつ</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby> <span role="button" tabindex="0" class="spk-btn" data-speak="こんげつのことば" title="朗讀日語：こんげつのことば">🔊</span>
           </button>
           <button id="btn-open-academy" class="btn-tool btn-academy" title="私塾 N5 測驗賺軍資金">
-            🎓 <ruby>私塾<rt>しじゅく</rt></ruby> <span id="academy-quota-badge" class="badge-count">3</span>
+            🎓 <ruby>私塾<rt>しじゅく</rt></ruby> <span role="button" tabindex="0" class="spk-btn" data-speak="しじゅく" title="朗讀日語：しじゅく">🔊</span> <span id="academy-quota-badge" class="badge-count">3</span>
           </button>
           <button id="btn-open-vocab" class="btn-tool" title="已學 N5 單字複習">
-            📚 <ruby>単語帳<rt>たんごちょう</rt></ruby>
+            📚 <ruby>単語帳<rt>たんごちょう</rt></ruby> <span role="button" tabindex="0" class="spk-btn" data-speak="たんごちょう" title="朗讀日語：たんごちょう">🔊</span>
           </button>
           <button id="btn-toggle-kana" class="btn-tool active" title="切換介面假名注音">
-            あ 振假名
+            あ 振假名 <span role="button" tabindex="0" class="spk-btn" data-speak="ふりがな" title="朗讀日語：ふりがな">🔊</span>
           </button>
           <button id="btn-toggle-music" class="btn-tool active" title="開關背景音樂">
             🎵 音樂
           </button>
           <button id="btn-end-turn" class="btn-end-turn">
-            <ruby>終了<rt>しゅうりょう</rt></ruby>・結束本月
+            <ruby>終了<rt>しゅうりょう</rt></ruby> <span role="button" tabindex="0" class="spk-btn" data-speak="しゅうりょう" title="朗讀日語：しゅうりょう">🔊</span>・結束本月
           </button>
         </div>
       </header>
@@ -84,12 +85,12 @@
         <!-- Left: Strategic China Map -->
         <div class="map-column">
           <div class="map-header">
-            <span><ruby>中原地図<rt>ちゅうげんちず</rt></ruby>（點擊城池切換視野；橘點代表尚有可行動武將）</span>
+            <span><ruby>中原地図<rt>ちゅうげんちず</rt></ruby> <span role="button" tabindex="0" class="spk-btn" data-speak="ちゅうげんちず" title="朗讀日語：ちゅうげんちず">🔊</span>（點擊城池切換視野；橘點代表尚有可行動武將）</span>
             <span id="map-mode-hint" class="map-mode-hint"></span>
           </div>
           <div id="strategic-map-container" class="map-container"></div>
           <div class="log-panel">
-            <div class="log-title"><ruby>軍報<rt>ぐんぽう</rt></ruby>・戰況紀錄</div>
+            <div class="log-title"><ruby>軍報<rt>ぐんぽう</rt></ruby> <span role="button" tabindex="0" class="spk-btn" data-speak="ぐんぽう" title="朗讀日語：ぐんぽう">🔊</span>・戰況紀錄</div>
             <div id="game-log" class="log-entries"></div>
           </div>
         </div>
@@ -101,7 +102,7 @@
           <div id="command-panel" class="command-panel"></div>
           <div class="generals-section">
             <div class="section-subhead">
-              <span><ruby>武将<rt>ぶしょう</rt></ruby>一覧</span>
+              <span><ruby>武将<rt>ぶしょう</rt></ruby>一覧 <span role="button" tabindex="0" class="spk-btn" data-speak="ぶしょういちらん" title="朗讀日語：ぶしょういちらん">🔊</span></span>
               <span id="city-gen-count"></span>
             </div>
             <div id="generals-list" class="generals-list"></div>

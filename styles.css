@@ -583,13 +583,14 @@ body.kana-hidden rt {
   text-align: center;
 }
 
-.btn-cmd:hover:not(:disabled) {
+.btn-cmd:hover:not(:disabled):not(.is-disabled) {
   border-color: var(--gold-bright);
   background: linear-gradient(180deg, #59412b, #3d2c1c);
 }
 
-.btn-cmd:disabled {
-  opacity: 0.4;
+.btn-cmd:disabled,
+.btn-cmd.is-disabled {
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -963,4 +964,64 @@ body.kana-hidden rt {
   .quiz-options {
     grid-template-columns: 1fr;
   }
+}
+
+/* Inline Japanese Pronunciation Speaker Buttons */
+.jp-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: baseline;
+}
+
+.spk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72em;
+  line-height: 1;
+  padding: 2px 4px;
+  margin-left: 2px;
+  border-radius: 4px;
+  background: rgba(216, 175, 84, 0.18);
+  border: 1px solid rgba(216, 175, 84, 0.55);
+  color: #f6e3b3;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.spk-btn:hover {
+  background: rgba(242, 207, 120, 0.36);
+  transform: scale(1.12);
+  box-shadow: 0 0 6px rgba(242, 207, 120, 0.5);
+}
+
+.spk-btn.speaking {
+  background: #2b5b9e;
+  border-color: #9dc5ff;
+  color: #fff;
+  transform: scale(1.16);
+}
+
+/* High-contrast speaker button on light parchment backgrounds */
+.ruler-preview .spk-btn,
+.city-header-card .spk-btn,
+.word-flashcard .spk-btn,
+.quiz-box .spk-btn,
+.vocab-item .spk-btn {
+  background: rgba(125, 78, 33, 0.14);
+  border-color: rgba(125, 78, 33, 0.45);
+  color: #5a3412;
+}
+
+.ruler-preview .spk-btn:hover,
+.city-header-card .spk-btn:hover,
+.word-flashcard .spk-btn:hover,
+.quiz-box .spk-btn:hover,
+.vocab-item .spk-btn:hover {
+  background: rgba(43, 91, 158, 0.22);
+  border-color: #2b5b9e;
+  color: #1a3b6b;
 }
